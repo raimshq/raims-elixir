@@ -1,6 +1,12 @@
 defmodule Raims.Schema do
   @moduledoc false
   @max_depth 100
+  @redirect_requests [
+    "#/components/schemas/CreateChargeRequest",
+    "#/components/schemas/CreatePaymentLinkRequest",
+    "#/components/schemas/UpdatePaymentLinkRequest"
+  ]
+  @blank_redirect ~r/\A[\x{0009}-\x{000D}\x{0020}\x{0085}\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]*\z/u
 
   def normalize(value), do: normalize(value, 0)
   defp normalize(_value, depth) when depth > @max_depth, do: invalid!()
@@ -45,6 +51,46 @@ defmodule Raims.Schema do
 
   defp validate(_value, _schema, _mode, depth) when depth > @max_depth, do: false
 
+  defp validate(
+         value,
+         %{"$ref" => "#/components/schemas/Withdrawal" = reference},
+         :response,
+         depth
+       ) do
+    # The nullable model accessor still returns nil when bank details are omitted.
+    schema = Map.update!(resolve(reference), "required", &List.delete(&1, "bank_account"))
+    validate(value, schema, :response, depth + 1)
+  end
+
+  defp validate(value, %{"$ref" => reference}, :request, depth)
+       when reference in @redirect_requests and is_map(value) do
+    schema = resolve(reference)
+
+    # Blank redirects have no URI length bound. The input itself remains unchanged.
+    redirect_schema =
+      Enum.reduce_while(~w(success_redirect_url cancel_redirect_url), schema, fn field, current ->
+        case Map.get(value, field) do
+          nil ->
+            {:cont, current}
+
+          text when is_binary(text) ->
+            if Regex.match?(@blank_redirect, text) do
+              {:cont, update_in(current, ["properties", field], &Map.delete(&1, "maxLength"))}
+            else
+              case URI.new(text) do
+                {:ok, %URI{scheme: scheme}} when is_binary(scheme) -> {:cont, current}
+                _ -> {:halt, nil}
+              end
+            end
+
+          _ ->
+            {:halt, nil}
+        end
+      end)
+
+    not is_nil(redirect_schema) and validate(value, redirect_schema, :request, depth + 1)
+  end
+
   defp validate(value, %{"$ref" => reference}, mode, depth),
     do: validate(value, resolve(reference), mode, depth + 1)
 
@@ -65,6 +111,9 @@ defmodule Raims.Schema do
       is_nil(value) ->
         (is_nil(schema["type"]) or schema["nullable"] == true or
            "null" in List.wrap(schema["type"])) and constraints?(value, schema, mode)
+
+      List.wrap(schema["type"]) == ["null"] ->
+        false
 
       true ->
         typed?(value, schema, mode, depth) and constraints?(value, schema, mode)

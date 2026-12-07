@@ -4,7 +4,7 @@ defmodule Raims.MixProject do
   def project do
     [
       app: :raims,
-      version: "0.3.0",
+      version: "0.3.1",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
       deps: [{:mint, "~> 1.11.0"}],
