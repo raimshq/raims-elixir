@@ -150,8 +150,8 @@ Create a new charge.
 | `description` | `String.t() \| nil` | No | Charge description. You may leave this field empty. |
 | `send_email` | `boolean()` | No | With true, requests delivery of the charge to the customer's email address and generates checkout_url. For pending accounts, the customer must use the account's primary email address. Outside that condition, a missing or invalid email prevents delivery but still allows charge creation when there is no direct boleto issuance. Direct boleto requires a valid email even with false. The response does not confirm message delivery. |
 | `create_checkout` | `boolean()` | No | With true, generates the link returned in checkout_url without requiring a return URL or requesting email delivery. With false, the link is still generated when send_email is true or a return URL is supplied. |
-| `success_redirect_url` | `String.t() \| nil` | No | HTTPS URL on your website for returning after confirmed payment. Redirection does not prove payment; retrieve the charge to confirm it. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
-| `cancel_redirect_url` | `String.t() \| nil` | No | HTTPS URL on your website for the payer to return from checkout. Returning does not cancel the charge, Pix, or boleto. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
+| `success_redirect_url` | `nil \| String.t()` | No | HTTPS URL on your website for returning after confirmed payment. Redirection does not prove payment; retrieve the charge to confirm it. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
+| `cancel_redirect_url` | `nil \| String.t()` | No | HTTPS URL on your website for the payer to return from checkout. Returning does not cancel the charge, Pix, or boleto. Credentials in the address, literal IPs, localhost, and Raims domains are not accepted. When supplied, generates checkout_url even with send_email false. If omitted, empty, or null, no return destination is set. |
 | `payment_method_types` | `[1 \| 2] \| nil` | No | Allowed methods for the charge: 1 for Pix and 2 for boleto. Omission or null uses the inherited checkout settings. Supply a list without duplicates. A custom configuration replaces the account default; a link configuration can only restrict that list. Combine with payment_method omitted or set to 0. |
 | `external_reference` | `String.t() \| nil` | No | Order or charge reference in your system. Null, empty text, or whitespace leaves it without a reference. It may be repeated and does not prevent duplicate charges. It differs from the reference on the customer record. |
 | `metadata` | `map() \| nil` | No | Integration data associated with the charge, as key and text pairs. Keys are case-sensitive. Omission, null, or {} creates the charge without this data; pairs with a null value are not included. Empty text is a valid value. |
@@ -325,8 +325,8 @@ Create or retrieve a payment link.
 | Field | Elixir value | Required | Description |
 | --- | --- | --- | --- |
 | `charge_id` | `String.t()` | Yes | Identifier of the existing charge. The link uses that charge's customer, amount, and due date. |
-| `success_redirect_url` | `String.t() \| nil` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
-| `cancel_redirect_url` | `String.t() \| nil` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
+| `success_redirect_url` | `nil \| String.t()` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
+| `cancel_redirect_url` | `nil \| String.t()` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
 | `payment_method_types` | `[1 \| 2] \| nil` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
 
 ### ListPaymentLinksParams
@@ -347,8 +347,8 @@ Update a payment link.
 | Field | Elixir value | Required | Description |
 | --- | --- | --- | --- |
 | `is_active` | `boolean()` | No | Send false to pause checkout and true to reactivate the same URL. Omission preserves the current state. Pausing does not cancel an issued Pix or boleto or extend the due date. |
-| `success_redirect_url` | `String.t() \| nil` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. To remove it, set clear_success_redirect_url to true without supplying a nonempty URL. |
-| `cancel_redirect_url` | `String.t() \| nil` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. To remove it, set clear_cancel_redirect_url to true without supplying a nonempty URL. |
+| `success_redirect_url` | `nil \| String.t()` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. To remove it, set clear_success_redirect_url to true without supplying a nonempty URL. |
+| `cancel_redirect_url` | `nil \| String.t()` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. To remove it, set clear_cancel_redirect_url to true without supplying a nonempty URL. |
 | `clear_success_redirect_url` | `boolean()` | No | Send true to remove the return destination after payment. False or omission does not request removal. Do not send true with a nonempty success_redirect_url. |
 | `clear_cancel_redirect_url` | `boolean()` | No | Send true to remove the return destination for your website. False or omission does not request removal. Do not send true with a nonempty cancel_redirect_url. |
 | `payment_method_types` | `[1 \| 2] \| nil` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
@@ -584,24 +584,12 @@ values receive names only when the contract publishes explicit labels.
 | `Raims.EnumValues.balance_hold_released_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.balance_hold_released_webhook_event_data_payment_method_debit()` | `"debit"` |
 | `Raims.EnumValues.balance_hold_released_webhook_event_data_payment_method_pix()` | `"pix"` |
-| `Raims.EnumValues.boleto_available_webhook_event_data_payment_method_boleto()` | `"boleto"` |
-| `Raims.EnumValues.boleto_available_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
-| `Raims.EnumValues.boleto_available_webhook_event_data_payment_method_debit()` | `"debit"` |
-| `Raims.EnumValues.boleto_available_webhook_event_data_payment_method_pix()` | `"pix"` |
-| `Raims.EnumValues.boleto_available_webhook_event_environment_production()` | `"production"` |
-| `Raims.EnumValues.boleto_available_webhook_event_environment_sandbox()` | `"sandbox"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_data_payment_method_boleto()` | `"boleto"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_data_payment_method_debit()` | `"debit"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_data_payment_method_pix()` | `"pix"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_environment_production()` | `"production"` |
 | `Raims.EnumValues.boleto_compensated_webhook_event_environment_sandbox()` | `"sandbox"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_data_payment_method_boleto()` | `"boleto"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_data_payment_method_debit()` | `"debit"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_data_payment_method_pix()` | `"pix"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_environment_production()` | `"production"` |
-| `Raims.EnumValues.boleto_issuance_failed_webhook_event_environment_sandbox()` | `"sandbox"` |
 | `Raims.EnumValues.boleto_overpayment_received_webhook_event_data_payment_method_boleto()` | `"boleto"` |
 | `Raims.EnumValues.boleto_overpayment_received_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.boleto_overpayment_received_webhook_event_data_payment_method_debit()` | `"debit"` |
@@ -852,18 +840,6 @@ values receive names only when the contract publishes explicit labels.
 | `Raims.EnumValues.payment_link_updated_webhook_event_data_payment_method_pix()` | `"pix"` |
 | `Raims.EnumValues.payment_link_updated_webhook_event_environment_production()` | `"production"` |
 | `Raims.EnumValues.payment_link_updated_webhook_event_environment_sandbox()` | `"sandbox"` |
-| `Raims.EnumValues.pix_available_webhook_event_data_payment_method_boleto()` | `"boleto"` |
-| `Raims.EnumValues.pix_available_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
-| `Raims.EnumValues.pix_available_webhook_event_data_payment_method_debit()` | `"debit"` |
-| `Raims.EnumValues.pix_available_webhook_event_data_payment_method_pix()` | `"pix"` |
-| `Raims.EnumValues.pix_available_webhook_event_environment_production()` | `"production"` |
-| `Raims.EnumValues.pix_available_webhook_event_environment_sandbox()` | `"sandbox"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_data_payment_method_boleto()` | `"boleto"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_data_payment_method_debit()` | `"debit"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_data_payment_method_pix()` | `"pix"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_environment_production()` | `"production"` |
-| `Raims.EnumValues.pix_issuance_failed_webhook_event_environment_sandbox()` | `"sandbox"` |
 | `Raims.EnumValues.pix_refund_received_webhook_event_data_payment_method_boleto()` | `"boleto"` |
 | `Raims.EnumValues.pix_refund_received_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.pix_refund_received_webhook_event_data_payment_method_debit()` | `"debit"` |
@@ -949,6 +925,45 @@ values receive names only when the contract publishes explicit labels.
 | `Raims.EnumValues.ted_received_webhook_event_data_payment_method_pix()` | `"pix"` |
 | `Raims.EnumValues.update_payment_link_request_payment_method_types_item_boleto()` | `2` |
 | `Raims.EnumValues.update_payment_link_request_payment_method_types_item_pix()` | `1` |
+| `Raims.EnumValues.update_webhook_request_events_item_account_restored()` | `"account.restored"` |
+| `Raims.EnumValues.update_webhook_request_events_item_balance_hold_created()` | `"balance.hold.created"` |
+| `Raims.EnumValues.update_webhook_request_events_item_balance_hold_released()` | `"balance.hold.released"` |
+| `Raims.EnumValues.update_webhook_request_events_item_boleto_compensated()` | `"boleto.compensated"` |
+| `Raims.EnumValues.update_webhook_request_events_item_boleto_overpayment_received()` | `"boleto.overpayment_received"` |
+| `Raims.EnumValues.update_webhook_request_events_item_boleto_partial_settlement_detected()` | `"boleto.partial_settlement_detected"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_canceled()` | `"charge.canceled"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_created()` | `"charge.created"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_expired()` | `"charge.expired"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_failed()` | `"charge.failed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_fully_refunded()` | `"charge.fully_refunded"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_paid()` | `"charge.paid"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_partially_refunded()` | `"charge.partially_refunded"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_payment_instructions_available()` | `"charge.payment_instructions_available"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_payment_instructions_failed()` | `"charge.payment_instructions_failed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_charge_updated()` | `"charge.updated"` |
+| `Raims.EnumValues.update_webhook_request_events_item_customer_created()` | `"customer.created"` |
+| `Raims.EnumValues.update_webhook_request_events_item_customer_deleted()` | `"customer.deleted"` |
+| `Raims.EnumValues.update_webhook_request_events_item_customer_updated()` | `"customer.updated"` |
+| `Raims.EnumValues.update_webhook_request_events_item_dispute_closed()` | `"dispute.closed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_dispute_funds_debited()` | `"dispute.funds_debited"` |
+| `Raims.EnumValues.update_webhook_request_events_item_dispute_opened()` | `"dispute.opened"` |
+| `Raims.EnumValues.update_webhook_request_events_item_dispute_updated()` | `"dispute.updated"` |
+| `Raims.EnumValues.update_webhook_request_events_item_payment_link_created()` | `"payment_link.created"` |
+| `Raims.EnumValues.update_webhook_request_events_item_payment_link_updated()` | `"payment_link.updated"` |
+| `Raims.EnumValues.update_webhook_request_events_item_pix_refund_received()` | `"pix_refund.received"` |
+| `Raims.EnumValues.update_webhook_request_events_item_refund_accepted()` | `"refund.accepted"` |
+| `Raims.EnumValues.update_webhook_request_events_item_refund_completed()` | `"refund.completed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_refund_failed()` | `"refund.failed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_refund_reconciliation_required()` | `"refund.reconciliation_required"` |
+| `Raims.EnumValues.update_webhook_request_events_item_refund_requested()` | `"refund.requested"` |
+| `Raims.EnumValues.update_webhook_request_events_item_statement_created()` | `"statement.created"` |
+| `Raims.EnumValues.update_webhook_request_events_item_ted_received()` | `"ted.received"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_accepted()` | `"withdrawal.accepted"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_automatic_settings_changed()` | `"withdrawal.automatic_settings_changed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_completed()` | `"withdrawal.completed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_destination_changed()` | `"withdrawal.destination_changed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_failed()` | `"withdrawal.failed"` |
+| `Raims.EnumValues.update_webhook_request_events_item_withdrawal_requested()` | `"withdrawal.requested"` |
 | `Raims.EnumValues.webhook_created_disabled_reason_continuous_failure()` | `"continuous_failure"` |
 | `Raims.EnumValues.webhook_created_disabled_reason_manual()` | `"manual"` |
 | `Raims.EnumValues.webhook_delivery_status_canceled()` | `"canceled"` |
@@ -1020,33 +1035,24 @@ values receive names only when the contract publishes explicit labels.
 | `Raims.EnumValues.withdrawal_destination_changed_webhook_event_data_payment_method_debit()` | `"debit"` |
 | `Raims.EnumValues.withdrawal_destination_changed_webhook_event_data_payment_method_pix()` | `"pix"` |
 | `Raims.EnumValues.withdrawal_destination_key_type_cnpj()` | `"CNPJ"` |
-| `Raims.EnumValues.withdrawal_destination_key_type_email()` | `"EMAIL"` |
-| `Raims.EnumValues.withdrawal_destination_key_type_evp()` | `"EVP"` |
-| `Raims.EnumValues.withdrawal_destination_key_type_phone()` | `"PHONE"` |
 | `Raims.EnumValues.withdrawal_failed_webhook_event_data_payment_method_boleto()` | `"boleto"` |
 | `Raims.EnumValues.withdrawal_failed_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.withdrawal_failed_webhook_event_data_payment_method_debit()` | `"debit"` |
 | `Raims.EnumValues.withdrawal_failed_webhook_event_data_payment_method_pix()` | `"pix"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_above_maximum_withdrawal()` | `"ABOVE_MAXIMUM_WITHDRAWAL"` |
-| `Raims.EnumValues.withdrawal_failure_reason_code_bank_account_unavailable()` | `"BANK_ACCOUNT_UNAVAILABLE"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_bank_processing_failure()` | `"BANK_PROCESSING_FAILURE"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_bank_timeout()` | `"BANK_TIMEOUT"` |
-| `Raims.EnumValues.withdrawal_failure_reason_code_bank_unsupported()` | `"BANK_UNSUPPORTED"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_below_minimum_withdrawal()` | `"BELOW_MINIMUM_WITHDRAWAL"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_blocked_balance()` | `"BLOCKED_BALANCE"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_duplicated_request()` | `"DUPLICATED_REQUEST"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_insufficient_balance()` | `"INSUFFICIENT_BALANCE"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_internal_error()` | `"INTERNAL_ERROR"` |
-| `Raims.EnumValues.withdrawal_failure_reason_code_invalid_account_type()` | `"INVALID_ACCOUNT_TYPE"` |
-| `Raims.EnumValues.withdrawal_failure_reason_code_invalid_bank_account()` | `"INVALID_BANK_ACCOUNT"` |
+| `Raims.EnumValues.withdrawal_failure_reason_code_invalid_pix_destination()` | `"INVALID_PIX_DESTINATION"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_risk_policy_rejected()` | `"RISK_POLICY_REJECTED"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_withdrawal_failure_reason_unavailable()` | `"WITHDRAWAL_FAILURE_REASON_UNAVAILABLE"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_withdrawal_limit_reached()` | `"WITHDRAWAL_LIMIT_REACHED"` |
 | `Raims.EnumValues.withdrawal_failure_reason_code_withdrawal_temporarily_unavailable()` | `"WITHDRAWAL_TEMPORARILY_UNAVAILABLE"` |
 | `Raims.EnumValues.withdrawal_pix_destination_key_type_cnpj()` | `"CNPJ"` |
-| `Raims.EnumValues.withdrawal_pix_destination_key_type_email()` | `"EMAIL"` |
-| `Raims.EnumValues.withdrawal_pix_destination_key_type_evp()` | `"EVP"` |
-| `Raims.EnumValues.withdrawal_pix_destination_key_type_phone()` | `"PHONE"` |
 | `Raims.EnumValues.withdrawal_requested_webhook_event_data_payment_method_boleto()` | `"boleto"` |
 | `Raims.EnumValues.withdrawal_requested_webhook_event_data_payment_method_credit_card()` | `"credit_card"` |
 | `Raims.EnumValues.withdrawal_requested_webhook_event_data_payment_method_debit()` | `"debit"` |

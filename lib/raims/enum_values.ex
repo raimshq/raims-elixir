@@ -77,24 +77,6 @@ defmodule Raims.EnumValues do
   @spec balance_hold_released_webhook_event_data_payment_method_pix() :: String.t()
   def balance_hold_released_webhook_event_data_payment_method_pix(), do: "pix"
 
-  @spec boleto_available_webhook_event_data_payment_method_boleto() :: String.t()
-  def boleto_available_webhook_event_data_payment_method_boleto(), do: "boleto"
-
-  @spec boleto_available_webhook_event_data_payment_method_credit_card() :: String.t()
-  def boleto_available_webhook_event_data_payment_method_credit_card(), do: "credit_card"
-
-  @spec boleto_available_webhook_event_data_payment_method_debit() :: String.t()
-  def boleto_available_webhook_event_data_payment_method_debit(), do: "debit"
-
-  @spec boleto_available_webhook_event_data_payment_method_pix() :: String.t()
-  def boleto_available_webhook_event_data_payment_method_pix(), do: "pix"
-
-  @spec boleto_available_webhook_event_environment_production() :: String.t()
-  def boleto_available_webhook_event_environment_production(), do: "production"
-
-  @spec boleto_available_webhook_event_environment_sandbox() :: String.t()
-  def boleto_available_webhook_event_environment_sandbox(), do: "sandbox"
-
   @spec boleto_compensated_webhook_event_data_payment_method_boleto() :: String.t()
   def boleto_compensated_webhook_event_data_payment_method_boleto(), do: "boleto"
 
@@ -112,24 +94,6 @@ defmodule Raims.EnumValues do
 
   @spec boleto_compensated_webhook_event_environment_sandbox() :: String.t()
   def boleto_compensated_webhook_event_environment_sandbox(), do: "sandbox"
-
-  @spec boleto_issuance_failed_webhook_event_data_payment_method_boleto() :: String.t()
-  def boleto_issuance_failed_webhook_event_data_payment_method_boleto(), do: "boleto"
-
-  @spec boleto_issuance_failed_webhook_event_data_payment_method_credit_card() :: String.t()
-  def boleto_issuance_failed_webhook_event_data_payment_method_credit_card(), do: "credit_card"
-
-  @spec boleto_issuance_failed_webhook_event_data_payment_method_debit() :: String.t()
-  def boleto_issuance_failed_webhook_event_data_payment_method_debit(), do: "debit"
-
-  @spec boleto_issuance_failed_webhook_event_data_payment_method_pix() :: String.t()
-  def boleto_issuance_failed_webhook_event_data_payment_method_pix(), do: "pix"
-
-  @spec boleto_issuance_failed_webhook_event_environment_production() :: String.t()
-  def boleto_issuance_failed_webhook_event_environment_production(), do: "production"
-
-  @spec boleto_issuance_failed_webhook_event_environment_sandbox() :: String.t()
-  def boleto_issuance_failed_webhook_event_environment_sandbox(), do: "sandbox"
 
   @spec boleto_overpayment_received_webhook_event_data_payment_method_boleto() :: String.t()
   def boleto_overpayment_received_webhook_event_data_payment_method_boleto(), do: "boleto"
@@ -881,42 +845,6 @@ defmodule Raims.EnumValues do
   @spec payment_link_updated_webhook_event_environment_sandbox() :: String.t()
   def payment_link_updated_webhook_event_environment_sandbox(), do: "sandbox"
 
-  @spec pix_available_webhook_event_data_payment_method_boleto() :: String.t()
-  def pix_available_webhook_event_data_payment_method_boleto(), do: "boleto"
-
-  @spec pix_available_webhook_event_data_payment_method_credit_card() :: String.t()
-  def pix_available_webhook_event_data_payment_method_credit_card(), do: "credit_card"
-
-  @spec pix_available_webhook_event_data_payment_method_debit() :: String.t()
-  def pix_available_webhook_event_data_payment_method_debit(), do: "debit"
-
-  @spec pix_available_webhook_event_data_payment_method_pix() :: String.t()
-  def pix_available_webhook_event_data_payment_method_pix(), do: "pix"
-
-  @spec pix_available_webhook_event_environment_production() :: String.t()
-  def pix_available_webhook_event_environment_production(), do: "production"
-
-  @spec pix_available_webhook_event_environment_sandbox() :: String.t()
-  def pix_available_webhook_event_environment_sandbox(), do: "sandbox"
-
-  @spec pix_issuance_failed_webhook_event_data_payment_method_boleto() :: String.t()
-  def pix_issuance_failed_webhook_event_data_payment_method_boleto(), do: "boleto"
-
-  @spec pix_issuance_failed_webhook_event_data_payment_method_credit_card() :: String.t()
-  def pix_issuance_failed_webhook_event_data_payment_method_credit_card(), do: "credit_card"
-
-  @spec pix_issuance_failed_webhook_event_data_payment_method_debit() :: String.t()
-  def pix_issuance_failed_webhook_event_data_payment_method_debit(), do: "debit"
-
-  @spec pix_issuance_failed_webhook_event_data_payment_method_pix() :: String.t()
-  def pix_issuance_failed_webhook_event_data_payment_method_pix(), do: "pix"
-
-  @spec pix_issuance_failed_webhook_event_environment_production() :: String.t()
-  def pix_issuance_failed_webhook_event_environment_production(), do: "production"
-
-  @spec pix_issuance_failed_webhook_event_environment_sandbox() :: String.t()
-  def pix_issuance_failed_webhook_event_environment_sandbox(), do: "sandbox"
-
   @spec pix_refund_received_webhook_event_data_payment_method_boleto() :: String.t()
   def pix_refund_received_webhook_event_data_payment_method_boleto(), do: "boleto"
 
@@ -1172,6 +1100,123 @@ defmodule Raims.EnumValues do
   @spec update_payment_link_request_payment_method_types_item_pix() :: 1
   def update_payment_link_request_payment_method_types_item_pix(), do: 1
 
+  @spec update_webhook_request_events_item_account_restored() :: String.t()
+  def update_webhook_request_events_item_account_restored(), do: "account.restored"
+
+  @spec update_webhook_request_events_item_balance_hold_created() :: String.t()
+  def update_webhook_request_events_item_balance_hold_created(), do: "balance.hold.created"
+
+  @spec update_webhook_request_events_item_balance_hold_released() :: String.t()
+  def update_webhook_request_events_item_balance_hold_released(), do: "balance.hold.released"
+
+  @spec update_webhook_request_events_item_boleto_compensated() :: String.t()
+  def update_webhook_request_events_item_boleto_compensated(), do: "boleto.compensated"
+
+  @spec update_webhook_request_events_item_boleto_overpayment_received() :: String.t()
+  def update_webhook_request_events_item_boleto_overpayment_received(), do: "boleto.overpayment_received"
+
+  @spec update_webhook_request_events_item_boleto_partial_settlement_detected() :: String.t()
+  def update_webhook_request_events_item_boleto_partial_settlement_detected(), do: "boleto.partial_settlement_detected"
+
+  @spec update_webhook_request_events_item_charge_canceled() :: String.t()
+  def update_webhook_request_events_item_charge_canceled(), do: "charge.canceled"
+
+  @spec update_webhook_request_events_item_charge_created() :: String.t()
+  def update_webhook_request_events_item_charge_created(), do: "charge.created"
+
+  @spec update_webhook_request_events_item_charge_expired() :: String.t()
+  def update_webhook_request_events_item_charge_expired(), do: "charge.expired"
+
+  @spec update_webhook_request_events_item_charge_failed() :: String.t()
+  def update_webhook_request_events_item_charge_failed(), do: "charge.failed"
+
+  @spec update_webhook_request_events_item_charge_fully_refunded() :: String.t()
+  def update_webhook_request_events_item_charge_fully_refunded(), do: "charge.fully_refunded"
+
+  @spec update_webhook_request_events_item_charge_paid() :: String.t()
+  def update_webhook_request_events_item_charge_paid(), do: "charge.paid"
+
+  @spec update_webhook_request_events_item_charge_partially_refunded() :: String.t()
+  def update_webhook_request_events_item_charge_partially_refunded(), do: "charge.partially_refunded"
+
+  @spec update_webhook_request_events_item_charge_payment_instructions_available() :: String.t()
+  def update_webhook_request_events_item_charge_payment_instructions_available(), do: "charge.payment_instructions_available"
+
+  @spec update_webhook_request_events_item_charge_payment_instructions_failed() :: String.t()
+  def update_webhook_request_events_item_charge_payment_instructions_failed(), do: "charge.payment_instructions_failed"
+
+  @spec update_webhook_request_events_item_charge_updated() :: String.t()
+  def update_webhook_request_events_item_charge_updated(), do: "charge.updated"
+
+  @spec update_webhook_request_events_item_customer_created() :: String.t()
+  def update_webhook_request_events_item_customer_created(), do: "customer.created"
+
+  @spec update_webhook_request_events_item_customer_deleted() :: String.t()
+  def update_webhook_request_events_item_customer_deleted(), do: "customer.deleted"
+
+  @spec update_webhook_request_events_item_customer_updated() :: String.t()
+  def update_webhook_request_events_item_customer_updated(), do: "customer.updated"
+
+  @spec update_webhook_request_events_item_dispute_closed() :: String.t()
+  def update_webhook_request_events_item_dispute_closed(), do: "dispute.closed"
+
+  @spec update_webhook_request_events_item_dispute_funds_debited() :: String.t()
+  def update_webhook_request_events_item_dispute_funds_debited(), do: "dispute.funds_debited"
+
+  @spec update_webhook_request_events_item_dispute_opened() :: String.t()
+  def update_webhook_request_events_item_dispute_opened(), do: "dispute.opened"
+
+  @spec update_webhook_request_events_item_dispute_updated() :: String.t()
+  def update_webhook_request_events_item_dispute_updated(), do: "dispute.updated"
+
+  @spec update_webhook_request_events_item_payment_link_created() :: String.t()
+  def update_webhook_request_events_item_payment_link_created(), do: "payment_link.created"
+
+  @spec update_webhook_request_events_item_payment_link_updated() :: String.t()
+  def update_webhook_request_events_item_payment_link_updated(), do: "payment_link.updated"
+
+  @spec update_webhook_request_events_item_pix_refund_received() :: String.t()
+  def update_webhook_request_events_item_pix_refund_received(), do: "pix_refund.received"
+
+  @spec update_webhook_request_events_item_refund_accepted() :: String.t()
+  def update_webhook_request_events_item_refund_accepted(), do: "refund.accepted"
+
+  @spec update_webhook_request_events_item_refund_completed() :: String.t()
+  def update_webhook_request_events_item_refund_completed(), do: "refund.completed"
+
+  @spec update_webhook_request_events_item_refund_failed() :: String.t()
+  def update_webhook_request_events_item_refund_failed(), do: "refund.failed"
+
+  @spec update_webhook_request_events_item_refund_reconciliation_required() :: String.t()
+  def update_webhook_request_events_item_refund_reconciliation_required(), do: "refund.reconciliation_required"
+
+  @spec update_webhook_request_events_item_refund_requested() :: String.t()
+  def update_webhook_request_events_item_refund_requested(), do: "refund.requested"
+
+  @spec update_webhook_request_events_item_statement_created() :: String.t()
+  def update_webhook_request_events_item_statement_created(), do: "statement.created"
+
+  @spec update_webhook_request_events_item_ted_received() :: String.t()
+  def update_webhook_request_events_item_ted_received(), do: "ted.received"
+
+  @spec update_webhook_request_events_item_withdrawal_accepted() :: String.t()
+  def update_webhook_request_events_item_withdrawal_accepted(), do: "withdrawal.accepted"
+
+  @spec update_webhook_request_events_item_withdrawal_automatic_settings_changed() :: String.t()
+  def update_webhook_request_events_item_withdrawal_automatic_settings_changed(), do: "withdrawal.automatic_settings_changed"
+
+  @spec update_webhook_request_events_item_withdrawal_completed() :: String.t()
+  def update_webhook_request_events_item_withdrawal_completed(), do: "withdrawal.completed"
+
+  @spec update_webhook_request_events_item_withdrawal_destination_changed() :: String.t()
+  def update_webhook_request_events_item_withdrawal_destination_changed(), do: "withdrawal.destination_changed"
+
+  @spec update_webhook_request_events_item_withdrawal_failed() :: String.t()
+  def update_webhook_request_events_item_withdrawal_failed(), do: "withdrawal.failed"
+
+  @spec update_webhook_request_events_item_withdrawal_requested() :: String.t()
+  def update_webhook_request_events_item_withdrawal_requested(), do: "withdrawal.requested"
+
   @spec webhook_created_disabled_reason_continuous_failure() :: String.t()
   def webhook_created_disabled_reason_continuous_failure(), do: "continuous_failure"
 
@@ -1385,15 +1430,6 @@ defmodule Raims.EnumValues do
   @spec withdrawal_destination_key_type_cnpj() :: String.t()
   def withdrawal_destination_key_type_cnpj(), do: "CNPJ"
 
-  @spec withdrawal_destination_key_type_email() :: String.t()
-  def withdrawal_destination_key_type_email(), do: "EMAIL"
-
-  @spec withdrawal_destination_key_type_evp() :: String.t()
-  def withdrawal_destination_key_type_evp(), do: "EVP"
-
-  @spec withdrawal_destination_key_type_phone() :: String.t()
-  def withdrawal_destination_key_type_phone(), do: "PHONE"
-
   @spec withdrawal_failed_webhook_event_data_payment_method_boleto() :: String.t()
   def withdrawal_failed_webhook_event_data_payment_method_boleto(), do: "boleto"
 
@@ -1409,17 +1445,11 @@ defmodule Raims.EnumValues do
   @spec withdrawal_failure_reason_code_above_maximum_withdrawal() :: String.t()
   def withdrawal_failure_reason_code_above_maximum_withdrawal(), do: "ABOVE_MAXIMUM_WITHDRAWAL"
 
-  @spec withdrawal_failure_reason_code_bank_account_unavailable() :: String.t()
-  def withdrawal_failure_reason_code_bank_account_unavailable(), do: "BANK_ACCOUNT_UNAVAILABLE"
-
   @spec withdrawal_failure_reason_code_bank_processing_failure() :: String.t()
   def withdrawal_failure_reason_code_bank_processing_failure(), do: "BANK_PROCESSING_FAILURE"
 
   @spec withdrawal_failure_reason_code_bank_timeout() :: String.t()
   def withdrawal_failure_reason_code_bank_timeout(), do: "BANK_TIMEOUT"
-
-  @spec withdrawal_failure_reason_code_bank_unsupported() :: String.t()
-  def withdrawal_failure_reason_code_bank_unsupported(), do: "BANK_UNSUPPORTED"
 
   @spec withdrawal_failure_reason_code_below_minimum_withdrawal() :: String.t()
   def withdrawal_failure_reason_code_below_minimum_withdrawal(), do: "BELOW_MINIMUM_WITHDRAWAL"
@@ -1436,11 +1466,8 @@ defmodule Raims.EnumValues do
   @spec withdrawal_failure_reason_code_internal_error() :: String.t()
   def withdrawal_failure_reason_code_internal_error(), do: "INTERNAL_ERROR"
 
-  @spec withdrawal_failure_reason_code_invalid_account_type() :: String.t()
-  def withdrawal_failure_reason_code_invalid_account_type(), do: "INVALID_ACCOUNT_TYPE"
-
-  @spec withdrawal_failure_reason_code_invalid_bank_account() :: String.t()
-  def withdrawal_failure_reason_code_invalid_bank_account(), do: "INVALID_BANK_ACCOUNT"
+  @spec withdrawal_failure_reason_code_invalid_pix_destination() :: String.t()
+  def withdrawal_failure_reason_code_invalid_pix_destination(), do: "INVALID_PIX_DESTINATION"
 
   @spec withdrawal_failure_reason_code_risk_policy_rejected() :: String.t()
   def withdrawal_failure_reason_code_risk_policy_rejected(), do: "RISK_POLICY_REJECTED"
@@ -1456,15 +1483,6 @@ defmodule Raims.EnumValues do
 
   @spec withdrawal_pix_destination_key_type_cnpj() :: String.t()
   def withdrawal_pix_destination_key_type_cnpj(), do: "CNPJ"
-
-  @spec withdrawal_pix_destination_key_type_email() :: String.t()
-  def withdrawal_pix_destination_key_type_email(), do: "EMAIL"
-
-  @spec withdrawal_pix_destination_key_type_evp() :: String.t()
-  def withdrawal_pix_destination_key_type_evp(), do: "EVP"
-
-  @spec withdrawal_pix_destination_key_type_phone() :: String.t()
-  def withdrawal_pix_destination_key_type_phone(), do: "PHONE"
 
   @spec withdrawal_requested_webhook_event_data_payment_method_boleto() :: String.t()
   def withdrawal_requested_webhook_event_data_payment_method_boleto(), do: "boleto"
@@ -1495,36 +1513,4 @@ defmodule Raims.EnumValues do
 
   @spec withdrawal_status_unknown() :: String.t()
   def withdrawal_status_unknown(), do: "UNKNOWN"
-
-  @deprecated "Historical webhook event code"
-  @spec create_webhook_request_events_item_boleto_available() :: String.t()
-  def create_webhook_request_events_item_boleto_available(), do: "boleto.available"
-
-  @deprecated "Historical webhook event code"
-  @spec create_webhook_request_events_item_boleto_issuance_failed() :: String.t()
-  def create_webhook_request_events_item_boleto_issuance_failed(), do: "boleto.issuance_failed"
-
-  @deprecated "Historical webhook event code"
-  @spec create_webhook_request_events_item_pix_available() :: String.t()
-  def create_webhook_request_events_item_pix_available(), do: "pix.available"
-
-  @deprecated "Historical webhook event code"
-  @spec create_webhook_request_events_item_pix_issuance_failed() :: String.t()
-  def create_webhook_request_events_item_pix_issuance_failed(), do: "pix.issuance_failed"
-
-  @deprecated "Historical webhook event code"
-  @spec webhook_event_type_code_boleto_available() :: String.t()
-  def webhook_event_type_code_boleto_available(), do: "boleto.available"
-
-  @deprecated "Historical webhook event code"
-  @spec webhook_event_type_code_boleto_issuance_failed() :: String.t()
-  def webhook_event_type_code_boleto_issuance_failed(), do: "boleto.issuance_failed"
-
-  @deprecated "Historical webhook event code"
-  @spec webhook_event_type_code_pix_available() :: String.t()
-  def webhook_event_type_code_pix_available(), do: "pix.available"
-
-  @deprecated "Historical webhook event code"
-  @spec webhook_event_type_code_pix_issuance_failed() :: String.t()
-  def webhook_event_type_code_pix_issuance_failed(), do: "pix.issuance_failed"
 end
