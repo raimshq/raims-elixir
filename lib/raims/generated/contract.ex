@@ -88,7 +88,6 @@ defmodule Raims.Contract do
   def model("WebhookSecretRotation"), do: Raims.Models.WebhookSecretRotation
   def model("WebhookTestAccepted"), do: Raims.Models.WebhookTestAccepted
   def model("Withdrawal"), do: Raims.Models.Withdrawal
-  def model("WithdrawalBankAccount"), do: Raims.Models.WithdrawalBankAccount
   def model("WithdrawalDestination"), do: Raims.Models.WithdrawalDestination
   def model("WithdrawalDestinationListPage"), do: Raims.Models.WithdrawalDestinationListPage
   def model("WithdrawalDestinationListResponse"), do: Raims.Models.WithdrawalDestinationListResponse

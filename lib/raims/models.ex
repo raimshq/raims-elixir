@@ -1738,9 +1738,6 @@ defmodule Raims.Models.Withdrawal do
   @spec failure_reason(t()) :: Raims.Models.WithdrawalFailureReason.t() | nil
   def failure_reason(model), do: model["failure_reason"]
 
-  @spec bank_account(t()) :: Raims.Models.WithdrawalBankAccount.t() | nil
-  def bank_account(model), do: model["bank_account"]
-
   @spec pix_destination(t()) :: Raims.Models.WithdrawalPixDestination.t() | nil
   def pix_destination(model), do: model["pix_destination"]
 
@@ -1755,20 +1752,6 @@ defmodule Raims.Models.Withdrawal do
 
   @spec canceled_at(t()) :: integer() | nil
   def canceled_at(model), do: model["canceled_at"]
-end
-
-defmodule Raims.Models.WithdrawalBankAccount do
-  @moduledoc "Read-only WithdrawalBankAccount response. Access JSON fields with model[\"field\"]."
-  use Raims.Model
-
-  @spec bank_code(t()) :: String.t()
-  def bank_code(model), do: model["bank_code"]
-
-  @spec branch(t()) :: String.t() | nil
-  def branch(model), do: model["branch"]
-
-  @spec account_number_masked(t()) :: String.t() | nil
-  def account_number_masked(model), do: model["account_number_masked"]
 end
 
 defmodule Raims.Models.WithdrawalDestination do

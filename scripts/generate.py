@@ -32,7 +32,7 @@ SCHEMA_KEYS = {
     "additionalProperties", "minimum", "maximum", "exclusiveMinimum",
     "exclusiveMaximum", "minLength", "maxLength", "minItems", "maxItems",
     "minProperties", "maxProperties", "propertyNames", "pattern", "enum",
-    "const", "anyOf", "oneOf", "allOf", "uniqueItems", "nullable",
+    "const", "anyOf", "oneOf", "allOf", "not", "uniqueItems", "nullable",
     "x-raims-enum-labels", "x-raims-max-utf8-bytes", "contentEncoding", "contentMediaType",
 }
 
@@ -72,7 +72,7 @@ def resolve(spec, value):
     return value
 
 
-def compact(schema):
+def compact(schema, predicate=False):
     if not isinstance(schema, dict):
         raise TypeError("Every schema must be an object.")
     if "allOf" in schema:
@@ -95,7 +95,11 @@ def compact(schema):
             raise ValueError("Invalid dependentRequired object properties.")
     if "anyOf" in schema:
         variants = schema["anyOf"]
-        if not isinstance(variants, list) or len(variants) != 2 or not all(isinstance(part, dict) for part in variants) or sum(part.get("type") == "null" for part in variants) != 1:
+        if not isinstance(variants, list) or len(variants) < 2 or not all(isinstance(part, dict) for part in variants):
+            raise ValueError("Invalid anyOf schema.")
+        null_count = sum(part.get("type") == "null" for part in variants)
+        if not predicate and (null_count != 1 or len(variants) != 2 and
+                              not all(part.get("type") in ("null", "string") for part in variants)):
             raise ValueError("Only nullable anyOf schemas are supported.")
     kinds = schema.get("type")
     if isinstance(kinds, list) and (not kinds or len(kinds) != len(set(kinds)) or len([kind for kind in kinds if kind != "null"]) > 1):
@@ -108,11 +112,13 @@ def compact(schema):
         if key not in SCHEMA_KEYS:
             continue
         if key == "properties":
-            result[key] = {name: compact(child) for name, child in value.items()}
+            result[key] = {name: compact(child, predicate) for name, child in value.items()}
+        elif key == "not":
+            result[key] = compact(value, predicate=True)
         elif key in {"items", "propertyNames"} or key == "additionalProperties" and isinstance(value, dict):
-            result[key] = compact(value)
+            result[key] = compact(value, predicate)
         elif key in {"anyOf", "oneOf", "allOf"}:
-            result[key] = [compact(child) for child in value]
+            result[key] = [compact(child, predicate) for child in value]
         else:
             result[key] = copy.deepcopy(value)
     return result
@@ -306,19 +312,6 @@ def collect_operations(spec, source, schemas):
     if len(operations) != source["operations"] or spec["info"]["version"] != source["api_version"]:
         raise ValueError("The operation count or API version differs from source.json.")
     return operations, reachable(input_roots, schemas), reachable(response_roots, schemas)
-
-
-LEGACY_WEBHOOK_CODES = (
-    "boleto.available", "boleto.issuance_failed", "pix.available", "pix.issuance_failed",
-)
-
-
-def legacy_webhook_constants(constants):
-    for prefix in ("CREATE_WEBHOOK_REQUEST_EVENTS_ITEM_", "WEBHOOK_EVENT_TYPE_CODE_"):
-        for value in LEGACY_WEBHOOK_CODES:
-            symbol = prefix + re.sub(r"[^A-Z0-9]+", "_", value.upper())
-            if symbol not in constants:
-                yield symbol, value
 
 
 def enum_constants(schemas):
@@ -530,9 +523,6 @@ def expected_outputs():
     enums = [HEADER.rstrip(), "defmodule Raims.EnumValues do", '  @moduledoc "Named values from the public API contract."']
     for name, value in sorted(constants.items()):
         enums.extend(["", "  @spec " + name.lower() + "() :: " + ("String.t()" if isinstance(value, str) else literal(value)), "  def " + name.lower() + "(), do: " + literal(value)])
-    for name, value in legacy_webhook_constants(constants):
-        enums.extend(["", '  @deprecated "Historical webhook event code"', "  @spec " + name.lower() + "() :: String.t()",
-                      "  def " + name.lower() + "(), do: " + literal(value)])
     enums.append("end")
     return {
         "priv/contract.json": json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",

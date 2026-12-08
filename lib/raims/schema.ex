@@ -1,12 +1,6 @@
 defmodule Raims.Schema do
   @moduledoc false
   @max_depth 100
-  @redirect_requests [
-    "#/components/schemas/CreateChargeRequest",
-    "#/components/schemas/CreatePaymentLinkRequest",
-    "#/components/schemas/UpdatePaymentLinkRequest"
-  ]
-  @blank_redirect ~r/\A[\x{0009}-\x{000D}\x{0020}\x{0085}\x{00A0}\x{1680}\x{2000}-\x{200A}\x{2028}\x{2029}\x{202F}\x{205F}\x{3000}]*\z/u
 
   def normalize(value), do: normalize(value, 0)
   defp normalize(_value, depth) when depth > @max_depth, do: invalid!()
@@ -51,48 +45,13 @@ defmodule Raims.Schema do
 
   defp validate(_value, _schema, _mode, depth) when depth > @max_depth, do: false
 
-  defp validate(
-         value,
-         %{"$ref" => "#/components/schemas/Withdrawal" = reference},
-         :response,
-         depth
-       ) do
-    # The nullable model accessor still returns nil when bank details are omitted.
-    schema = Map.update!(resolve(reference), "required", &List.delete(&1, "bank_account"))
-    validate(value, schema, :response, depth + 1)
-  end
-
-  defp validate(value, %{"$ref" => reference}, :request, depth)
-       when reference in @redirect_requests and is_map(value) do
-    schema = resolve(reference)
-
-    # Blank redirects have no URI length bound. The input itself remains unchanged.
-    redirect_schema =
-      Enum.reduce_while(~w(success_redirect_url cancel_redirect_url), schema, fn field, current ->
-        case Map.get(value, field) do
-          nil ->
-            {:cont, current}
-
-          text when is_binary(text) ->
-            if Regex.match?(@blank_redirect, text) do
-              {:cont, update_in(current, ["properties", field], &Map.delete(&1, "maxLength"))}
-            else
-              case URI.new(text) do
-                {:ok, %URI{scheme: scheme}} when is_binary(scheme) -> {:cont, current}
-                _ -> {:halt, nil}
-              end
-            end
-
-          _ ->
-            {:halt, nil}
-        end
-      end)
-
-    not is_nil(redirect_schema) and validate(value, redirect_schema, :request, depth + 1)
-  end
-
   defp validate(value, %{"$ref" => reference}, mode, depth),
     do: validate(value, resolve(reference), mode, depth + 1)
+
+  defp validate(value, %{"not" => predicate} = schema, :request, depth) do
+    not validate(value, predicate, :request, depth + 1) and
+      validate(value, Map.delete(schema, "not"), :request, depth + 1)
+  end
 
   defp validate(value, schema, mode, depth) when is_map(schema) do
     cond do
@@ -201,7 +160,7 @@ defmodule Raims.Schema do
       (is_nil(schema["maxLength"]) or length <= schema["maxLength"]) and
       (is_nil(schema["x-raims-max-utf8-bytes"]) or
          byte_size(value) <= schema["x-raims-max-utf8-bytes"]) and
-      (is_nil(schema["pattern"]) or Regex.match?(Regex.compile!(schema["pattern"]), value))
+      pattern_matches?(value, schema["pattern"]) and uri_format?(value, schema["format"])
   end
 
   defp bounds?(value, schema) when is_list(value) do
@@ -218,6 +177,22 @@ defmodule Raims.Schema do
   end
 
   defp bounds?(_value, _schema), do: true
+
+  defp pattern_matches?(_value, nil), do: true
+
+  defp pattern_matches?(value, pattern) do
+    # OpenAPI patterns use ECMAScript Unicode escapes. PCRE expects code points in braces.
+    pattern =
+      Regex.replace(~r/\\u([0-9A-Fa-f]{4})/, pattern, fn _, hex -> "\\x{" <> hex <> "}" end)
+
+    Regex.match?(Regex.compile!(pattern, "u"), value)
+  end
+
+  defp uri_format?(value, "uri") do
+    match?({:ok, %URI{scheme: scheme}} when is_binary(scheme), URI.new(value))
+  end
+
+  defp uri_format?(_value, _format), do: true
 
   def hydrate(value, schema), do: hydrate(value, schema, 0)
 
