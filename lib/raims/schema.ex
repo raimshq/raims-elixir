@@ -182,7 +182,9 @@ defmodule Raims.Schema do
 
   defp pattern_matches?(value, pattern) do
     # OpenAPI patterns use ECMAScript Unicode escapes. PCRE expects code points in braces.
-    pattern = Regex.replace(~r/\\u([0-9A-Fa-f]{4})/, pattern, fn _, hex -> "\\x{" <> hex <> "}" end)
+    pattern =
+      Regex.replace(~r/\\u([0-9A-Fa-f]{4})/, pattern, fn _, hex -> "\\x{" <> hex <> "}" end)
+
     Regex.match?(Regex.compile!(pattern, "u"), value)
   end
 
