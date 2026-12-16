@@ -907,6 +907,31 @@ defmodule Raims.Models.FinancialDocument do
   def expires_at(model), do: model["expires_at"]
 end
 
+defmodule Raims.Models.ForbiddenError do
+  @moduledoc "Read-only ForbiddenError response. Access JSON fields with model[\"field\"]."
+  use Raims.Model
+
+  @spec missing_permissions(t()) :: [String.t()] | nil
+  def missing_permissions(model), do: model["missing_permissions"]
+
+  @spec code(t()) :: String.t()
+  def code(model), do: model["code"]
+
+  @spec message(t()) :: String.t()
+  def message(model), do: model["message"]
+
+  @spec details(t()) :: [Raims.Models.FieldError.t()] | nil
+  def details(model), do: model["details"]
+end
+
+defmodule Raims.Models.ForbiddenErrorResponse do
+  @moduledoc "Read-only ForbiddenErrorResponse response. Access JSON fields with model[\"field\"]."
+  use Raims.Model
+
+  @spec error(t()) :: Raims.Models.ForbiddenError.t()
+  def error(model), do: model["error"]
+end
+
 defmodule Raims.Models.PaymentLink do
   @moduledoc "Read-only PaymentLink response. Access JSON fields with model[\"field\"]."
   use Raims.Model

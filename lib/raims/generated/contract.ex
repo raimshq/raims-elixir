@@ -47,6 +47,8 @@ defmodule Raims.Contract do
   def model("ErrorResponse"), do: Raims.Models.ErrorResponse
   def model("FieldError"), do: Raims.Models.FieldError
   def model("FinancialDocument"), do: Raims.Models.FinancialDocument
+  def model("ForbiddenError"), do: Raims.Models.ForbiddenError
+  def model("ForbiddenErrorResponse"), do: Raims.Models.ForbiddenErrorResponse
   def model("PaymentLink"), do: Raims.Models.PaymentLink
   def model("PaymentLinkDetails"), do: Raims.Models.PaymentLinkDetails
   def model("PaymentLinkEmailRequestAccepted"), do: Raims.Models.PaymentLinkEmailRequestAccepted
