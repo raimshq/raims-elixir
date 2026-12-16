@@ -7,7 +7,7 @@ defmodule Raims.MixProject do
       version: "0.6.0",
       elixir: "~> 1.18",
       start_permanent: Mix.env() == :prod,
-      deps: [{:mint, "~> 1.11.0"}],
+      deps: [{:mint, "~> 1.12.1"}],
       description: "Official Elixir SDK for the Raims public API.",
       source_url: "https://github.com/raimshq/raims-elixir",
       homepage_url: "https://docs.raims.com/en/integracoes/sdk-elixir",
