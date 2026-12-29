@@ -939,7 +939,7 @@ defmodule Raims.Models.PaymentLink do
   @spec id(t()) :: String.t()
   def id(model), do: model["id"]
 
-  @spec charge_id(t()) :: String.t()
+  @spec charge_id(t()) :: String.t() | nil
   def charge_id(model), do: model["charge_id"]
 
   @spec url(t()) :: String.t()
@@ -971,7 +971,7 @@ defmodule Raims.Models.PaymentLinkDetails do
   @spec id(t()) :: String.t()
   def id(model), do: model["id"]
 
-  @spec charge_id(t()) :: String.t()
+  @spec charge_id(t()) :: String.t() | nil
   def charge_id(model), do: model["charge_id"]
 
   @spec url(t()) :: String.t()
