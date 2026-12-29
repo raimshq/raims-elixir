@@ -248,7 +248,7 @@ def indexed(version, raw):
             and metadata.get('meta') == {'app': 'raims', 'elixir': '~> 1.18', 'build_tools': ['mix']}
             and metadata.get('retirement') is None
             and isinstance(metadata.get('publisher'), dict) and metadata['publisher'].get('username') == 'raims'
-            and metadata.get('requirements') == {'mint': {'app': 'mint', 'optional': False, 'requirement': '~> 1.11.0'}},
+            and metadata.get('requirements') == {'mint': {'app': 'mint', 'optional': False, 'requirement': '~> 1.12.1'}},
             'An existing Hex version differs from the approved identity, requirements or bytes.')
     package = json.loads(read_response(urllib.request.Request('https://hex.pm/api/packages/raims',
         headers={'User-Agent': 'Raims-Elixir-Release', 'Cache-Control': 'no-cache', 'Accept-Encoding': 'gzip'})))

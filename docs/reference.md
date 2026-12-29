@@ -320,14 +320,18 @@ List disputes.
 
 ### CreatePaymentLinkParams
 
-Create or retrieve a payment link.
+Create a payment link.
 
 | Field | Elixir value | Required | Description |
 | --- | --- | --- | --- |
-| `charge_id` | `String.t()` | Yes | Identifier of the existing charge. The link uses that charge's customer, amount, and due date. |
-| `success_redirect_url` | `nil \| String.t()` | No | HTTPS return URL after confirmed payment. Omission, null, or empty text preserves the existing URL. |
-| `cancel_redirect_url` | `nil \| String.t()` | No | HTTPS URL for returning to your website. Returning does not cancel the charge. Omission, null, or empty text preserves the existing URL. |
-| `payment_method_types` | `[1 \| 2] \| nil` | No | Allowed methods for the link. Omission preserves the configuration; null removes the custom configuration. A list restricts checkout methods and cannot expand the methods allowed by the charge. |
+| `amount_cents` | `integer()` | Yes | Purchase amount in Brazilian centavos. |
+| `due_date` | `integer()` | Yes | Link expiration as a Unix timestamp in UTC seconds. |
+| `title` | `String.t()` | Yes | Title displayed at checkout. |
+| `description` | `String.t() \| nil` | No | Optional purchase description. |
+| `external_reference` | `String.t() \| nil` | No | Purchase identifier in your system, saved on the charge when the payer confirms. |
+| `success_redirect_url` | `nil \| String.t()` | No | Return URL after payment is confirmed. |
+| `cancel_redirect_url` | `nil \| String.t()` | No | URL to return to the site. Returning to the site preserves the link and charge. |
+| `payment_method_types` | `[1 \| 2] \| nil` | No | Payment methods accepted at checkout. Defaults to Pix. |
 
 ### ListPaymentLinksParams
 

@@ -383,7 +383,7 @@ end
 defmodule Raims.PaymentLinks do
   @moduledoc "Operations for payment links."
 
-  @doc "Create or retrieve a payment link."
+  @doc "Create a payment link."
   @spec create(Raims.Client.t(), map(), keyword()) :: {:ok, Raims.Response.t()} | {:error, Raims.Error.t()}
   def create(client, params \\ %{}, opts \\ []) do
     Raims.Client.request(client, "CreatePaymentLink", %{}, params, opts)
