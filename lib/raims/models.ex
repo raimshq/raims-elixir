@@ -131,6 +131,37 @@ defmodule Raims.Models.BalanceForecast do
   def updated_at(model), do: model["updated_at"]
 end
 
+defmodule Raims.Models.BoletoLimits do
+  @moduledoc "Read-only BoletoLimits response. Access JSON fields with model[\"field\"]."
+  use Raims.Model
+
+  @spec limits(t()) :: Raims.Models.BoletoMonthLimits.t() | nil
+  def limits(model), do: model["limits"]
+end
+
+defmodule Raims.Models.BoletoMonthLimits do
+  @moduledoc "Read-only BoletoMonthLimits response. Access JSON fields with model[\"field\"]."
+  use Raims.Model
+
+  @spec month(t()) :: String.t()
+  def month(model), do: model["month"]
+
+  @spec monthly_limit(t()) :: integer()
+  def monthly_limit(model), do: model["monthly_limit"]
+
+  @spec reserved(t()) :: integer()
+  def reserved(model), do: model["reserved"]
+
+  @spec consumed(t()) :: integer()
+  def consumed(model), do: model["consumed"]
+
+  @spec remaining(t()) :: integer()
+  def remaining(model), do: model["remaining"]
+
+  @spec period_ends_at(t()) :: integer()
+  def period_ends_at(model), do: model["period_ends_at"]
+end
+
 defmodule Raims.Models.Charge do
   @moduledoc "Read-only Charge response. Access JSON fields with model[\"field\"]."
   use Raims.Model

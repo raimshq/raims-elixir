@@ -13,6 +13,8 @@ defmodule Raims.Contract do
   def model("AutomaticWithdrawalSettings"), do: Raims.Models.AutomaticWithdrawalSettings
   def model("Balance"), do: Raims.Models.Balance
   def model("BalanceForecast"), do: Raims.Models.BalanceForecast
+  def model("BoletoLimits"), do: Raims.Models.BoletoLimits
+  def model("BoletoMonthLimits"), do: Raims.Models.BoletoMonthLimits
   def model("Charge"), do: Raims.Models.Charge
   def model("ChargeBoletoCompensation"), do: Raims.Models.ChargeBoletoCompensation
   def model("ChargeBoletoPaymentInformation"), do: Raims.Models.ChargeBoletoPaymentInformation

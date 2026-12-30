@@ -227,6 +227,18 @@ defmodule Raims.Charges do
     retrieve_boleto(client, id, params, opts) |> Raims.Client.unwrap!()
   end
 
+  @doc "Get the monthly boleto issuance limit."
+  @spec retrieve_boleto_limits(Raims.Client.t(), map(), keyword()) :: {:ok, Raims.Response.t()} | {:error, Raims.Error.t()}
+  def retrieve_boleto_limits(client, params \\ %{}, opts \\ []) do
+    Raims.Client.request(client, "GetBoletoLimits", %{}, params, opts)
+  end
+
+  @doc "Same as retrieve_boleto_limits, raising Raims.Error on an API or transport failure."
+  @spec retrieve_boleto_limits!(Raims.Client.t(), map(), keyword()) :: Raims.Response.t()
+  def retrieve_boleto_limits!(client, params \\ %{}, opts \\ []) do
+    retrieve_boleto_limits(client, params, opts) |> Raims.Client.unwrap!()
+  end
+
   @doc "Request a refund."
   @spec create_refund(Raims.Client.t(), String.t(), map(), keyword()) :: {:ok, Raims.Response.t()} | {:error, Raims.Error.t()}
   def create_refund(client, id, params \\ %{}, opts \\ []) do

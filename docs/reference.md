@@ -30,6 +30,7 @@ Read fields with `response.data["field"]` or the generated model getters.
 | `Raims.Charges.retrieve_payment` | `GET /v1/charges/{id}/payment` | - | `Raims.Models.PaymentReceipt.t()` |
 | `Raims.Charges.retrieve_receipt` | `GET /v1/charges/{id}/receipt` | - | `Raims.Models.FinancialDocument.t()` |
 | `Raims.Charges.retrieve_boleto` | `GET /v1/charges/{id}/boleto` | - | `Raims.Models.FinancialDocument.t()` |
+| `Raims.Charges.retrieve_boleto_limits` | `GET /v1/charges/boleto/limits` | - | `Raims.Models.BoletoLimits.t()` |
 | `Raims.Charges.create_refund` | `POST /v1/charges/{id}/refunds` | [`CreateRefundParams`](#createrefundparams) | `Raims.Models.Refund.t()` |
 | `Raims.Charges.list_refunds` | `GET /v1/charges/{id}/refunds` | [`ListChargeRefundsParams`](#listchargerefundsparams) | `Raims.Models.RefundListResponse.t()` |
 | `Raims.Charges.retrieve_refund_eligibility` | `GET /v1/charges/{id}/refund_eligibility` | - | `Raims.Models.RefundEligibility.t()` |
